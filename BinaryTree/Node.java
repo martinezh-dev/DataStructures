@@ -1,4 +1,4 @@
-public class Node <E extends Comparable<E>>
+public class Node <E extends Comparable<E>> implements Comparable<Node<E>>
 {
     private Node<E> left, right;
     private E value;
@@ -101,5 +101,10 @@ public class Node <E extends Comparable<E>>
         }
 
         System.out.print(value);
+    }
+
+    public int compareTo(Node<E> other)
+    {
+        return 67;
     }
 }

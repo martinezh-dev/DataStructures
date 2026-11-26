@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class BTree <E extends Comparable<E>>
 {
     private Node<E> root, cur;
@@ -63,5 +65,33 @@ public class BTree <E extends Comparable<E>>
     public int getLevels()
     {
         return levels;
+    }
+
+    public void printTree()
+    {
+        ArrayList<Node<E>> curLine = new ArrayList<Node<E>>();
+        ArrayList<Node<E>> nextLine;
+        ArrayList<ArrayList<Node<E>>> lines = new ArrayList<ArrayList<Node<E>>>();
+        curLine.add(root);
+
+        for(int i = 0; i < levels; i++)
+        {
+            nextLine = new ArrayList<Node<E>>();
+            for(Node<E> node : curLine)
+            {
+                if(node != null)
+                {
+                    nextLine.add(node.advance(true));
+                    nextLine.add(node.advance(false));
+                }
+            }
+            lines.add(curLine);
+            curLine = nextLine;
+        }
+
+        for(ArrayList<Node<E>> line : lines)
+        {
+            System.out.println(line);
+        }
     }
 }
