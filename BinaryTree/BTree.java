@@ -88,10 +88,42 @@ public class BTree <E extends Comparable<E>>
             lines.add(curLine);
             curLine = nextLine;
         }
-
-        for(ArrayList<Node<E>> line : lines)
+        
+        int gap = (int)Math.pow(2, levels) + 1;
+        for(int i = 0; i < gap; i++)
         {
-            System.out.println(line);
+            System.out.print(" ");
         }
+        System.out.println(lines.get(0).get(0));
+        gap -= 2;
+        for(int i = 0; i < gap; i++)
+        {
+            System.out.print(" ");
+        }
+        System.out.print(lines.get(1).get(0));
+        for(int i = 0; i < Math.pow(2, levels -1) - 1; i++)
+        {
+            System.out.print(" ");
+        }
+        System.out.println(lines.get(1).get(1));
+        /*
+        int lineSpacing = lines.get(lines.size()-1).size() - 1;
+        lineSpacing = (int)(((lineSpacing * 6) - 1)/2.0 + 0.5);
+
+        for(int i = 0; lineSpacing >= 0; lineSpacing--, i++)
+        {
+            for(int j = 0; j < lineSpacing; j++)
+            {
+                System.out.print(" ");
+            }
+
+            for(int k = 0; k < lines.get(i).size(); k++)
+            {
+                if(k % 2 == 0)
+                {
+                    System.
+                }
+            }
+        }*/
     }
 }
