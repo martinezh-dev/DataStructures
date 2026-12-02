@@ -64,6 +64,32 @@ public class BTree <E extends Comparable<E>>
 
     public int getLevels()
     {
+        int levels = 0;
+
+        ArrayList<Node<E>> curLine = new ArrayList<Node<E>>();
+        ArrayList<Node<E>> nextLine = new ArrayList<Node<E>>();
+
+        if(root != null)
+        {
+            curLine.add(root);
+        }
+        while(curLine.size() > 0)
+        {
+            for(Node<E> n : curLine)
+            {
+                if(n.advance(true) != null)
+                {
+                    nextLine.add(n.advance(true));
+                }
+                if(n.advance(false) != null)
+                {
+                    nextLine.add(n.advance(false));
+                }
+            }
+            levels++;
+            curLine = nextLine;
+            nextLine = new ArrayList<Node<E>>();
+        }
         return levels;
     }
 
@@ -74,7 +100,7 @@ public class BTree <E extends Comparable<E>>
         ArrayList<ArrayList<Node<E>>> lines = new ArrayList<ArrayList<Node<E>>>();
         curLine.add(root);
 
-        for(int i = 0; i < levels; i++)
+        for(int i = 0; i < getLevels(); i++)
         {
             nextLine = new ArrayList<Node<E>>();
             for(Node<E> node : curLine)
@@ -89,12 +115,28 @@ public class BTree <E extends Comparable<E>>
             curLine = nextLine;
         }
         
-        int gap = (int)Math.pow(2, levels) + 1;
-        for(int i = 0; i < gap; i++)
+        int gap = 0;
+        for(int i = lines.size()-1; i >= 0; i--)
         {
-            System.out.print(" ");
+            for(int j = 0; j < gap; j++)
+            {
+                System.out.print(" ");
+            }
+            gap = (gap == 0) ? gap + 1 : gap + 2;
+            for(Node<E> n : lines.get(i))
+            {
+                if(n != null)
+                    System.out.print(n);
+                else   
+                    System.out.print("X");
+                for(int j = 0; j < gap; j++)
+                {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
         }
-        System.out.println(lines.get(0).get(0));
+/*         System.out.println(lines.get(0).get(0));
         gap -= 2;
         for(int i = 0; i < gap; i++)
         {
