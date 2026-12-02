@@ -4,13 +4,10 @@ public class BTree <E extends Comparable<E>>
 {
     private Node<E> root, cur;
 
-    private int levels;
-
     public BTree()
     {
         root = null;
         cur = null;
-        levels = 0;
     }
 
     public void add(E newKey)
@@ -19,15 +16,10 @@ public class BTree <E extends Comparable<E>>
         {
             root = new Node<E>(null, null, newKey);
             cur = root;
-            levels = 1;
             return;
         }
 
-        int tempLv = root.add(newKey, 1);
-        if(tempLv > levels)
-        {
-            levels = tempLv;
-        }
+        root.add(newKey);
     }
     
     public String toString()

@@ -39,9 +39,8 @@ public class Node <E extends Comparable<E>> implements Comparable<Node<E>>
         return value.toString();
     }
 
-    public int add(E newKey, int curLevel)
+    public void add(E newKey)
     {
-        curLevel++;
         Node<E> next = advance(newKey.compareTo(value) <= 0);
 
         if(next == null)
@@ -54,11 +53,10 @@ public class Node <E extends Comparable<E>> implements Comparable<Node<E>>
             {
                 right = new Node<E>(null, null, newKey);
             }
-            return curLevel;
         }
         else
         {
-            return next.add(newKey, curLevel);
+            next.add(newKey);
         }
     }
 
