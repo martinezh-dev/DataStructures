@@ -94,6 +94,7 @@ public class BTree <E extends Comparable<E>>
 
         for(int i = 0; i < getLevels(); i++)
         {
+            System.out.println("CurLine size: " + curLine.size());
             nextLine = new ArrayList<Node<E>>();
             for(Node<E> node : curLine)
             {
@@ -102,26 +103,34 @@ public class BTree <E extends Comparable<E>>
                     nextLine.add(node.advance(true));
                     nextLine.add(node.advance(false));
                 }
+                else
+                {
+                    nextLine.add(null);
+                    nextLine.add(null);
+                }
             }
             lines.add(curLine);
             curLine = nextLine;
         }
         
-        int gap = 0;
-        for(int i = lines.size()-1; i >= 0; i--)
+        double igap = 0;
+        double ogap = 0;
+        for(int i = 0; i < lines.size(); i++)
         {
-            for(int j = 0; j < gap; j++)
+            igap = ogap;
+            ogap = Math.pow(2, lines.size() - 1 - i) - 1;
+            for(int j = 0; j < ogap; j++)
             {
                 System.out.print(" ");
             }
-            gap = (gap == 0) ? gap + 1 : gap + 2;
+            //gap = (gap == 0) ? gap + 1 : gap + 2;
             for(Node<E> n : lines.get(i))
             {
                 if(n != null)
                     System.out.print(n);
                 else   
                     System.out.print("X");
-                for(int j = 0; j < gap; j++)
+                for(int j = 0; j < igap; j++)
                 {
                     System.out.print(" ");
                 }
