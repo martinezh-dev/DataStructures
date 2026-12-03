@@ -94,7 +94,6 @@ public class BTree <E extends Comparable<E>>
 
         for(int i = 0; i < getLevels(); i++)
         {
-            System.out.println("CurLine size: " + curLine.size());
             nextLine = new ArrayList<Node<E>>();
             for(Node<E> node : curLine)
             {
